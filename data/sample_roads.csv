@@ -1,0 +1,12 @@
+source,destination,distance_km,time_min,cost
+Nashik Road,Dwarka,6,15,20
+Dwarka,CBS,4,10,10
+CBS,College Road,4,12,10
+Nashik Road,Mumbai Naka,7,18,25
+Mumbai Naka,Panchavati,5,14,15
+Panchavati,Gangapur Road,6,16,20
+Gangapur Road,College Road,5,12,15
+CBS,Panchavati,5,13,12
+Dwarka,Panchavati,8,18,10
+Mumbai Naka,College Road,10,25,30
+CBS,Gangapur Road,7,20,18

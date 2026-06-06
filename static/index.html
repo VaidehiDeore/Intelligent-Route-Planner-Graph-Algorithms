@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intelligent Route Planner</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div class="shell">
+  <aside class="rail">
+    <button class="logo active" data-view="planner" title="Planner">⌁</button>
+    <button data-view="planner" title="Home">⌂</button>
+    <button data-view="analytics" title="Charts">⌘</button>
+    <button data-view="history" title="History">◌</button>
+    <button data-view="reports" title="Reports">☰</button>
+    <span></span>
+    <button data-view="settings" title="Info">⚙</button>
+  </aside>
+  <aside class="panel">
+    <div class="brand"><small>DSA NAVIGATION SYSTEM</small><h1>Route Planner <b>LIVE</b></h1></div>
+    <div class="tabs"><button class="tab active" data-view="planner">Plan route</button><button class="tab" data-view="analytics">Analytics</button><button class="tab" data-view="reports">Reports</button></div>
+    <section class="card controls">
+      <label>Source location<select id="source"></select></label>
+      <label>Destination location<select id="destination"></select></label>
+      <div class="two"><label>Route mode<select id="mode"><option value="fastest">Fastest</option><option value="shortest">Shortest</option><option value="cheapest">Cheapest</option><option value="eco">Eco-friendly</option></select></label><label>Algorithm<select id="algorithm"><option>Dijkstra</option><option>A*</option></select></label></div>
+      <label>Traffic multiplier <strong id="trafficLabel">1.0x</strong><input id="traffic" type="range" min="1" max="3" step="0.1" value="1"></label>
+      <label>Turn penalty <strong id="turnLabel">0 min</strong><input id="turn" type="range" min="0" max="10" step="1" value="0"></label>
+      <label class="check"><input id="avoid" type="checkbox"> Avoid high-cost/toll routes</label>
+      <button id="find" class="primary">Find best route</button>
+    </section>
+    <section class="card upload"><h3>Use your own road CSV</h3><p>Columns: source, destination, distance_km, time_min, cost</p><input id="csv" type="file" accept=".csv"><div id="uploadMsg" class="hint"></div></section>
+    <section class="card mini"><h3>Dataset status <span id="datasetStatus">READY</span></h3><p id="datasetMeta">Loading graph...</p><div class="bar"><i></i></div></section>
+    <section class="card mini"><h3>Algorithm focus <span>DSA</span></h3><p>Graphs, adjacency list, heap, Dijkstra, A*, BFS, DFS</p><div class="bar"><i style="width:78%"></i></div></section>
+  </aside>
+  <main class="stage">
+    <header><div><small id="viewLabel">CURRENT DESTINATION</small><h2 id="title">Route Planner</h2></div><div class="topBtns"><button id="refresh">⌕</button><button id="center">⊙</button></div></header>
+    <div id="planner" class="view active"><svg id="map" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="summary" class="summary"></div></div>
+    <div id="analytics" class="view"><h2>Route analytics</h2><p class="subcopy">Visual comparison of route modes, algorithm performance and traffic impact.</p><div class="charts"><div class="chartCard"><h3>Route mode comparison</h3><div id="modeChart"></div></div><div class="chartCard"><h3>Algorithm statistics</h3><div id="algoStats"></div></div><div class="chartCard"><h3>Traffic impact simulation</h3><div id="trafficChart"></div></div><div class="chartCard wide"><h3>Distance / ETA / Cost bars</h3><div id="metricBars"></div></div></div></div>
+    <div id="history" class="view"><h2>Route history</h2><div id="historyList" class="list"></div></div>
+    <div id="reports" class="view"><h2>Generated report</h2><pre id="reportBox">Run a route to generate report.</pre></div>
+    <div id="settings" class="view"><h2>Project info</h2><div class="info"><p><b>Purpose:</b> Intelligent route planner using graph algorithms.</p><p><b>Dynamic input:</b> Source/destination fields and CSV upload are supported.</p><p><b>Lightweight:</b> No heavy database, no paid map API, no Jupyter required.</p></div></div>
+  </main>
+</div><script src="/static/script.js"></script></body></html>
